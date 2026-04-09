@@ -1,33 +1,38 @@
-import type { Metadata } from "next";
-import StatsCounter from "@/components/blocks/StatsCounter";
+import type { Metadata } from 'next'
+
+import { FeaturesSection } from '@/components/blocks/FeaturesSection'
 
 export const metadata: Metadata = {
-  title: "About",
-};
+  title: 'About',
+}
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-16">
-      <section className="space-y-6">
-        <h1 className="text-3xl font-semibold tracking-tight">About</h1>
-        <p className="max-w-2xl text-neutral-600 dark:text-neutral-300">
-          Learn more about our approach and what we focus on.
-        </p>
-      </section>
-
-      <section className="mt-12">
-        <StatsCounter
-          stats={[
-            { label: "Core class styles", value: "4" },
-            {
-              label: "Typical weekly attendance goal",
-              value: "3",
-              suffix: "x",
-            },
-            { label: "Coaching focus", value: "100", suffix: "% form" },
-          ]}
-        />
-      </section>
+    <main>
+      <FeaturesSection
+        headline="Built for real life."
+        subheadline="Make movement a habit—and make it feel electric."
+        features={[
+          {
+            icon: '⚡',
+            title: 'CONSISTENCY OVER PERFECTION',
+            description:
+              'We coach repeatable progressions so you can show up, stack reps, and build momentum without overthinking.',
+          },
+          {
+            icon: '🧠',
+            title: 'COACHING THAT MEETS YOU WHERE YOU ARE',
+            description:
+              'Whether you’re brand new or leveling up, we tailor the plan to your schedule, goals, and starting point.',
+          },
+          {
+            icon: '📈',
+            title: 'PROGRESS YOU CAN FEEL',
+            description:
+              'Clear milestones, smart programming, and feedback loops so you know what to do next—and why it works.',
+          },
+        ]}
+      />
     </main>
-  );
+  )
 }

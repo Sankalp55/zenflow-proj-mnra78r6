@@ -2,50 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Pulse Yoga Studio theme tokens (HSL derived from blueprint hex palette) */
+/* HSL values derived from blueprint hex palette */
 :root {
+  /* Design system */
   --radius: 0.75rem;
 
-  /* Core */
+  /* Core tokens */
   --background: 0 0% 100%; /* #FFFFFF */
   --foreground: 0 0% 6.7%; /* #111111 */
 
-  /* Brand */
-  --primary: 10.6 100% 50%; /* #FF2E00 */
+  --primary: 10.8 100% 50%; /* #FF2E00 */
   --primary-foreground: 0 0% 100%; /* #FFFFFF */
 
   --secondary: 0 0% 6.7%; /* #111111 */
   --secondary-foreground: 0 0% 100%; /* #FFFFFF */
 
-  --accent: 10.6 100% 50%; /* #FF2E00 */
+  --accent: 10.8 100% 50%; /* #FF2E00 */
 
-  /* UI */
   --muted: 220 14.3% 95.9%; /* #F3F4F6 */
-  --muted-foreground: 215 13.8% 34.1%; /* #4B5563 */
+  --muted-foreground: 215 13.8% 46.1%; /* #6B7280 */
 
   --card: 0 0% 100%; /* #FFFFFF */
-  --border: 220 13.0% 91.0%; /* #E5E7EB */
-  --ring: 10.6 100% 50%; /* #FF2E00 */
+
+  --border: 220 13% 91%; /* #E5E7EB */
+  --ring: 10.8 100% 50%; /* #FF2E00 */
 }
 
-/* Optional dark theme (project blueprint says darkMode: false, but tokens are provided for future use) */
 .dark {
-  --background: 0 0% 6.7%;
-  --foreground: 0 0% 100%;
+  /* Optional dark theme (blueprint darkMode=false, but scaffold included) */
+  --background: 0 0% 6.7%; /* #111111 */
+  --foreground: 0 0% 100%; /* #FFFFFF */
 
-  --card: 0 0% 9%;
+  --primary: 10.8 100% 50%; /* #FF2E00 */
+  --primary-foreground: 0 0% 100%; /* #FFFFFF */
+
+  --secondary: 0 0% 12%; /* slightly lifted from pure black */
+  --secondary-foreground: 0 0% 100%;
+
+  --accent: 10.8 100% 50%;
+
+  --muted: 0 0% 12%;
+  --muted-foreground: 215 13.8% 70%;
+
+  --card: 0 0% 8.5%;
   --border: 0 0% 18%;
-  --muted: 0 0% 14%;
-  --muted-foreground: 0 0% 70%;
-
-  --primary: 10.6 100% 50%;
-  --primary-foreground: 0 0% 100%;
-
-  --secondary: 0 0% 100%;
-  --secondary-foreground: 0 0% 6.7%;
-
-  --accent: 10.6 100% 50%;
-  --ring: 10.6 100% 50%;
+  --ring: 10.8 100% 50%;
 }
 
 @layer base {
@@ -54,15 +55,15 @@
   }
 
   html {
-    text-rendering: geometricPrecision;
-    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
+    text-rendering: geometricPrecision;
   }
 
-  /* Better default focus ring */
+  /* Accessible focus ring baseline */
   :focus-visible {
     outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;

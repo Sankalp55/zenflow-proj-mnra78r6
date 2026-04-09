@@ -1,120 +1,97 @@
-import { HeroSpotlight } from '@/components/blocks/HeroSpotlight'
-import { ContactForm } from '@/components/blocks/ContactForm'
+import { FeaturesCards3D } from '@/components/blocks/FeaturesCards3D'
 import { FeaturesGrid } from '@/components/blocks/FeaturesGrid'
+import { ContactForm } from '@/components/blocks/ContactForm'
 import { CTASparkles } from '@/components/blocks/CTASparkles'
 
 export default function ContactPage() {
   return (
-    <div className="bg-background text-foreground">
-      <HeroSpotlight
-        headline="READY TO START?"
-        subheadline="Tell us your goal and schedule—we’ll recommend the best class mix and membership."
-        primaryCta={{ label: 'SEND A MESSAGE', href: '/contact#form' }}
-        secondaryCta={{ label: 'VIEW CLASSES', href: '/classes' }}
+    <div>
+      <section className="py-20 md:py-28 px-4 md:px-8">
+        <div className="max-w-7xl mx-auto">
+          <p className="text-sm text-muted-foreground">CONTACT</p>
+          <h1 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight">READY TO START?</h1>
+          <p className="mt-4 text-lg text-muted-foreground max-w-3xl">
+            Tell us your goals and we’ll recommend the best first class. This is a client-side form
+            experience—no account needed.
+          </p>
+
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <a
+              href="#form"
+              className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm hover:opacity-90 transition"
+            >
+              SEND A MESSAGE
+            </a>
+            <a
+              href="/pricing"
+              className="inline-flex items-center justify-center rounded-xl border bg-card px-5 py-3 text-sm font-semibold hover:shadow-sm transition"
+            >
+              VIEW PRICING
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <FeaturesCards3D
+        badge="REACH US"
+        headline="CONTACT OPTIONS"
+        subheadline="We respond within 1 business day."
+        features={[
+          { title: 'EMAIL', description: 'hello@electricyoga.studio' },
+          { title: 'PHONE', description: '(555) 012-3456' },
+          { title: 'ADDRESS', description: '123 FLOW AVE, SUITE 10, YOUR CITY' },
+          { title: 'HOURS', description: 'MON–FRI 6A–8P • SAT 8A–1P • SUN 4P–7P' },
+        ]}
       />
 
       <section id="form" className="py-20 md:py-28 px-4 md:px-8">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <ContactForm
             headline="CONTACT FORM"
-            subheadline="Client-side only. We’ll reply within 1 business day."
+            subheadline="Ask about trials, memberships, private sessions, or class recommendations."
             contactInfo={[
-              { label: 'Email', value: 'hello@pulseyoga.studio' },
-              { label: 'Phone', value: '(555) 010-2020' },
-              { label: 'Hours', value: 'Mon–Fri 6am–8pm • Sat 8am–1pm' },
+              { label: 'Email', value: 'hello@electricyoga.studio' },
+              { label: 'Phone', value: '(555) 012-3456' },
+              { label: 'Hours', value: 'Mon–Fri 6a–8p • Sat 8a–1p • Sun 4p–7p' },
             ]}
           />
-          <p className="mt-6 text-sm text-muted-foreground">
-            Note: This form is client-side only (no backend). For production use, connect your
-            preferred email/CRM provider later.
-          </p>
-        </div>
-      </section>
-
-      <section id="location" className="py-20 md:py-28 px-4 md:px-8 bg-muted">
-        <div className="max-w-7xl mx-auto">
-          <FeaturesGrid
-            badge="VISIT"
-            headline="VISIT THE STUDIO"
-            subheadline="Drop in early and we’ll get you set up."
-            features={[
-              {
-                title: 'ADDRESS',
-                description: '123 FLOW AVE, SUITE 5 • YOUR CITY, ST',
-              },
-              {
-                title: 'HOURS',
-                description: 'MON–FRI 6AM–8PM • SAT 8AM–1PM • SUN CLOSED',
-              },
-              {
-                title: 'CONTACT',
-                description: 'HELLO@PULSEYOGA.STUDIO • (555) 010-2020',
-              },
-            ]}
-          />
-        </div>
-      </section>
-
-      <section id="quick-links" className="py-20 md:py-28 px-4 md:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-          <div className="lg:col-span-1">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">QUICK LINKS</h2>
-            <p className="mt-4 text-muted-foreground">
-              Fast paths to the info you need—schedule, pricing, and what to expect for your first
-              class.
+          <div className="mt-6 rounded-xl border bg-muted px-6 py-5">
+            <p className="text-sm font-semibold">What to include for the best recommendation</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Share your goals (strength, mobility, stress relief), experience level, and any
+              injuries. We’ll suggest a class type and intensity and help you pick a first time slot.
             </p>
-            <div className="mt-8">
-              <a
-                href="/classes#schedule"
-                className="inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground px-6 py-3 font-semibold hover:opacity-90 transition"
-              >
-                VIEW SCHEDULE
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'SCHEDULE',
-                description: 'See weekly classes and pick your track.',
-                href: '/classes#schedule',
-              },
-              {
-                title: 'PRICING',
-                description: 'Memberships, packs, and drop-in options.',
-                href: '/pricing',
-              },
-              {
-                title: 'FIRST CLASS',
-                description: 'What to bring, when to arrive, and how it works.',
-                href: '/classes#what-to-expect',
-              },
-            ].map((item) => (
-              <a
-                key={item.title}
-                href={item.href}
-                className="block rounded-xl border bg-card p-6 shadow-sm hover:shadow-md transition-shadow"
-              >
-                <h3 className="font-bold">{item.title}</h3>
-                <p className="mt-3 text-sm text-muted-foreground">{item.description}</p>
-                <p className="mt-4 text-sm font-semibold">Open →</p>
-              </a>
-            ))}
           </div>
         </div>
       </section>
 
-      <section id="newsletter" className="py-20 md:py-28 px-4 md:px-8 bg-muted">
-        <div className="max-w-7xl mx-auto">
-          <CTASparkles
-            headline="GET STUDIO UPDATES"
-            description="Workshops, schedule drops, and member challenges—no spam. (Client-side capture only; integrate later if desired.)"
-            ctaLabel="SUBSCRIBE"
-            ctaHref="#"
-          />
-        </div>
-      </section>
+      <FeaturesGrid
+        badge="LOCATION"
+        headline="FIND US"
+        subheadline="Use a map embed later, or keep it fast with these quick logistics."
+        features={[
+          { title: 'PARKING', description: 'Free street parking after 6 PM + nearby garage options.' },
+          { title: 'WHAT TO BRING', description: 'Mat, towel, water. Rentals available.' },
+          { title: 'FIRST CLASS TIP', description: 'Arrive early so we can set you up with modifications.' },
+        ]}
+      />
+
+      <FeaturesCards3D
+        badge="UPDATES"
+        headline="GET STUDIO UPDATES"
+        subheadline="New class times, challenges, and member perks—no spam."
+        features={[
+          { title: 'WEEKLY SCHEDULE DROPS', description: 'Be first to know about new time slots and pop-up classes.' },
+          { title: 'CHALLENGES + EVENTS', description: 'Join 14-day streaks, workshops, and breath sessions.' },
+        ]}
+      />
+
+      <CTASparkles
+        headline="WANT A FIRST-CLASS PLAN?"
+        description="Message us with your availability and we’ll map out a simple first week you can actually stick to."
+        ctaLabel="JOIN THE LIST (VIA CONTACT)"
+        ctaHref="/contact#form"
+      />
     </div>
   )
 }

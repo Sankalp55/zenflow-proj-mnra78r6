@@ -7,9 +7,9 @@ import { FooterMultiColumn } from '@/components/blocks/FooterMultiColumn'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'PULSE YOGA STUDIO | POWER FLOW, MOBILITY & HOT YOGA',
+  title: 'ELECTRIC YOGA STUDIO | High-Energy Yoga, Heated Flow & Sculpt',
   description:
-    'High-energy yoga studio offering Power Flow, Mobility + Core, Hot Reset, and Slow Burn. Simple memberships, real coaching, and measurable progress.',
+    'ELECTRIC is a bold, high-energy yoga studio offering Power Flow, Heated Vinyasa, Sculpt + Flow, Slow Burn, and Restore + Breathwork. View classes, memberships, and start a new student trial.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -17,36 +17,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className={`${inter.className} bg-background text-foreground`}>
         <NavbarSticky
-          logo="PULSE YOGA STUDIO"
+          logo="ELECTRIC YOGA STUDIO"
           navItems={[
             { label: 'HOME', href: '/' },
             { label: 'CLASSES', href: '/classes' },
             { label: 'PRICING', href: '/pricing' },
             { label: 'ABOUT', href: '/about' },
             { label: 'CONTACT', href: '/contact' },
+            { label: 'PRIVACY', href: '/privacy' },
           ]}
-          ctaLabel="BOOK A CLASS"
-          ctaHref="/classes"
+          ctaLabel="START TRIAL"
+          ctaHref="/pricing#trial"
         />
         <main>{children}</main>
         <FooterMultiColumn
-          brand="PULSE YOGA STUDIO"
-          description="MOVE. BREATHE. TRANSFORM. High-energy yoga for strength, mobility, and calm—coached with clear cues and real progressions."
+          brand="ELECTRIC YOGA STUDIO"
+          description="MOVE. BREATHE. IGNITE. High-energy yoga with real coaching—Power, Heat, Sculpt, Slow Burn, and Restore. All levels welcome, always."
           columns={[
             {
-              title: 'Classes',
+              title: 'Programs',
               links: [
-                { label: 'Class Types', href: '/classes#class-types' },
-                { label: 'Weekly Schedule', href: '/classes#schedule' },
-                { label: 'What to Expect', href: '/classes#what-to-expect' },
-              ],
-            },
-            {
-              title: 'Memberships',
-              links: [
-                { label: 'Membership Tiers', href: '/pricing#memberships' },
-                { label: 'Drop-in + Packs', href: '/pricing#drop-in-packs' },
-                { label: 'Pricing FAQ', href: '/pricing#pricing-faq' },
+                { label: 'Classes', href: '/classes' },
+                { label: 'Schedule', href: '/classes#schedule' },
+                { label: 'Pricing', href: '/pricing' },
+                { label: 'New Student Trial', href: '/pricing#trial' },
               ],
             },
             {
@@ -54,19 +48,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               links: [
                 { label: 'About', href: '/about' },
                 { label: 'Meet the Team', href: '/about#team' },
-                { label: 'Member Stories', href: '/about#stories' },
-              ],
-            },
-            {
-              title: 'Contact',
-              links: [
-                { label: 'Contact Form', href: '/contact#form' },
-                { label: 'Visit the Studio', href: '/contact#location' },
-                { label: 'Quick Links', href: '/contact#quick-links' },
+                { label: 'Contact', href: '/contact' },
+                { label: 'Privacy', href: '/privacy' },
               ],
             },
           ]}
-          copyright="© 2026 PULSE YOGA STUDIO. All rights reserved."
+          copyright="© 2026 ELECTRIC YOGA STUDIO. All rights reserved."
         />
       </body>
     </html>

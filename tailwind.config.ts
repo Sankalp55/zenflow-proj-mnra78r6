@@ -10,24 +10,20 @@ const config: Config = {
         foreground: "hsl(var(--foreground))",
 
         card: "hsl(var(--card))",
-        border: "hsl(var(--border))",
-        ring: "hsl(var(--ring))",
 
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))"
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))"
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))"
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))"
-        }
+        primary: "hsl(var(--primary))",
+        "primary-foreground": "hsl(var(--primary-foreground))",
+
+        secondary: "hsl(var(--secondary))",
+        "secondary-foreground": "hsl(var(--secondary-foreground))",
+
+        accent: "hsl(var(--accent))",
+
+        muted: "hsl(var(--muted))",
+        "muted-foreground": "hsl(var(--muted-foreground))",
+
+        border: "hsl(var(--border))",
+        ring: "hsl(var(--ring))"
       },
       borderRadius: {
         lg: "var(--radius)",
